@@ -1,0 +1,9 @@
+config.json
+
+node_modules/
+account*.txt
+config.json
+*.sqlite
+database/data/
+.env
+*appstate*
