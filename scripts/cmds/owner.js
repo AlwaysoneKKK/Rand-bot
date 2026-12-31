@@ -36,7 +36,7 @@ module.exports = {
  
     if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir);
  
-    const imgLink = "https://raw.githubusercontent.com/zoro-77/video-hosting/main/cache/video-1729092223907-277.mp4";
+    const imgLink = "https://i.imgur.com/S5f7cnf.jpeg";
  
     const send = () => {
       api.sendMessage(
