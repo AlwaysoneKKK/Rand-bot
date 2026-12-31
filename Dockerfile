@@ -1,23 +1,27 @@
 
-FROM node:22-bookworm
+FROM node:20-bookworm
 
 WORKDIR /app
 
-# Install build dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 \
     make \
     g++ \
+    pkg-config \
+    libcairo2-dev \
+    libpango1.0-dev \
+    libpng-dev \
+    libjpeg-dev \
+    libgif-dev \
+    librsvg2-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy dependency files
 COPY package*.json ./
 
-# Install dependencies
 RUN npm install --legacy-peer-deps --no-audit --no-fund
 
-# Copy project
 COPY . .
 
-# Start bot
+ENV NODE_ENV=production
+
 CMD ["npm", "start"]
