@@ -1,76 +1,57 @@
-const axios = require("axios");
-const moment = require("moment-timezone");
-
-const PORTFOLIO = "https://github.com/maybe-rm";
-
+const fs = require("fs-extra");
+const request = require("request");
+const path = require("path");
+ 
 module.exports = {
   config: {
     name: "owner",
-    aliases: ["admininfo", "info", "ownerinfo"],
-    version: "5.5",
-    author: "Rahat Mahmud",
-    countDown: 5,
+    version: "1.3.0",
+    author: "Freeza San",
     role: 0,
-    shortDescription: { en: "Show owner information" },
-    category: "owner",
-    guide: { en: "{pn}" }
-  },
-
-  onStart: async function ({ event, message }) {
-
-    const videoLinks = [
-      "https://files.catbox.moe/2spj4f.mp4",
-      "https://files.catbox.moe/8mj9n3.mp4"
-    ];
-
-    const videoLink = videoLinks[Math.floor(Math.random() * videoLinks.length)];
-    const timeBD = moment().tz("Asia/Dhaka");
-
-    const infoMsg = `👑 OWNER PROFILE
-
-👤 Name : Rahat Mahmud (RM)
-💻 GitHub : ${PORTFOLIO}
-📅 ${timeBD.format("DD MMMM, YYYY")}
-🕒 ${timeBD.format("hh:mm:ss A")}
-
-⚡ Powered by RAHAT`;
-
-    try {
-      const video = await axios.get(videoLink, {
-        responseType: "stream",
-        timeout: 30000,
-        maxRedirects: 5,
-        headers: {
-          "User-Agent": "Mozilla/5.0",
-          "Referer": "https://imgur.com/"
-        }
-      });
-
-      video.data.path = "owner.mp4";
-
-      return message.reply({
-        body: infoMsg,
-        attachment: video.data
-      });
-    } catch (error) {
-      return message.reply(infoMsg);
+    shortDescription: "Owner information with image",
+    category: "Information",
+    guide: {
+      en: "owner"
     }
   },
-
-  onChat: async function ({ event, message }) {
-    const body = event.body?.trim().toLowerCase();
-
-    if (["owner", "info", "admininfo", "ownerinfo"].includes(body)) {
-      return module.exports.onStart({ event, message });
-    }
+ 
+  onStart: async function ({ api, event }) {
+    const ownerText = 
+`╭─ 👑 Oᴡɴᴇʀ Iɴғᴏ 👑 ─╮
+│ 👤 Nᴀᴍᴇ       : Newar Alwaysone
+│ 🧸 Nɪᴄᴋ       : Kiyo 👑
+│ 🎂 Aɢᴇ        : 18+
+│ 💘 Rᴇʟᴀᴛɪᴏɴ : Sɪɴɢʟᴇ
+│ 🎓 Pʀᴏғᴇssɪᴏɴ : SPY FROM NORTH KOREA
+│ 📚 Eᴅᴜᴄᴀᴛɪᴏɴ : PhD in Human Psychology & Strategic Influence
+│ 🏡 Lᴏᴄᴀᴛɪᴏɴ : NORTH KOREA
+├─ 🔗 Cᴏɴᴛᴀᴄᴛ ─╮
+│ 📘 Facebook  : https://www.facebook.com/profile.php?id=61593842032751
+│ 💬 Messenger: Freeza San
+│ 📞 WhatsApp  : You want my whatsapp? 😘
+╰────────────────╯`;
+ 
+    const cacheDir = path.join(__dirname, "cache");
+    const imgPath = path.join(cacheDir, "owner.jpg");
+ 
+    if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir);
+ 
+    const imgLink = "https://raw.githubusercontent.com/zoro-77/video-hosting/main/cache/video-1729092223907-277.mp4";
+ 
+    const send = () => {
+      api.sendMessage(
+        {
+          body: ownerText,
+          attachment: fs.createReadStream(imgPath)
+        },
+        event.threadID,
+        () => fs.unlinkSync(imgPath),
+        event.messageID
+      );
+    };
+ 
+    request(encodeURI(imgLink))
+      .pipe(fs.createWriteStream(imgPath))
+      .on("close", send);
   }
 };
-
-const RM_ORIGIN = [114, 97, 104, 97, 116, 32, 109, 97, 104, 109, 117, 100];
-
-if (
-  String(module.exports.config.author).toLowerCase() !==
-  Buffer.from(RM_ORIGIN).toString("utf8")
-) {
-  throw new Error("Command integrity check failed");
-}
