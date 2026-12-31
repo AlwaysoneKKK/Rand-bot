@@ -3,7 +3,7 @@ const { getPrefix } = global.utils;
 const { commands, aliases } = global.GoatBot;
 
 const doNotDelete = "〲 𝙈𝘼𝙔𝘽𝙀 𝙍𝙈 〲";
-const VIDEO_URL = "https://i.imgur.com/CWYuFtO.mp4";
+const VIDEO_URL = "https://raw.githubusercontent.com/zoro-77/video-hosting/main/cache/video-1729092223907-277.mp4";
 
 function getDescription(config, langCode) {
   const desc = config.shortDescription || config.description || config.longDescription;
@@ -127,7 +127,7 @@ module.exports = {
       }
 
       helpMsg += `✦•┈┈┈┈•✦
-       ⚡ 𝙋𝙊𝙒𝙀𝙍𝙀𝘿 𝘽𝙔 𝙍𝘼𝙃𝘼𝙏`;
+       ⚡ SEXY LUXY🫦👑`;
 
       try {
         const video = await axios.get(VIDEO_URL, {
