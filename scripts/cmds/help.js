@@ -3,7 +3,7 @@ const { getPrefix } = global.utils;
 const { commands, aliases } = global.GoatBot;
 
 const doNotDelete = "〲 𝙈𝘼𝙔𝘽𝙀 𝙍𝙈 〲";
-const VIDEO_URL = "https://raw.githubusercontent.com/zoro-77/video-hosting/main/cache/video-1729092223907-277.mp4";
+const VIDEO_URL = "https://i.imgur.com/xIoXaqX.jpeg";
 
 function getDescription(config, langCode) {
   const desc = config.shortDescription || config.description || config.longDescription;
@@ -105,7 +105,7 @@ module.exports = {
 
       let helpMsg = `✦•┈┈┈┈•✦〔𝙂𝙊𝘼𝙏 𝘽𝙊𝙏 𝙐𝙋𝘿𝘼𝙏𝙀𝘿〕✦•┈┈┈┈•✦
 ┃
-☆ 👑 𝙊𝙒𝙉𝙀𝙍 : 𝙍𝘼𝙃𝘼𝙏
+☆ 👑 𝙊𝙒𝙉𝙀𝙍 : Freeza San
 ☆ ⚙️ 𝙋𝙍𝙀𝙁𝙄𝙓 : ${prefix}
 ☆ 📦 𝘾𝙊𝙈𝙈𝘼𝙉𝘿𝙎 : ${totalCommands}
 ┃
